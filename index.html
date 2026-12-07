@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roll &amp; Win 100% Bonus - Zambia</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: radial-gradient(circle at top, #0b3b1e, #04140a 80%);
+      color: #fff;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 14px;
+    }
+    .card {
+      background: linear-gradient(180deg, #0d2b18 0%, #07190e 100%);
+      border: 2px solid #f5b921;
+      border-radius: 20px;
+      padding: 18px 16px 22px;
+      max-width: 390px;
+      width: 100%;
+      box-shadow: 0 0 35px rgba(245, 185, 33, 0.35);
+    }
+    .badge {
+      display: inline-block;
+      background: #ffd447;
+      color: #07190e;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: 22px;
+      color: #ffd447;
+      margin: 4px 0 6px;
+    }
+    p.sub {
+      font-size: 13px;
+      color: #e2f2e8;
+      margin: 0 0 18px;
+    }
+    .machine {
+      background: #05140b;
+      border: 2px solid #ffd447;
+      border-radius: 16px;
+      padding: 16px 12px;
+      margin-bottom: 16px;
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.75);
+    }
+    .reels {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .reel-window {
+      height: 82px;
+      background: linear-gradient(180deg, #e0b226 0%, #fff7d6 22%, #fffdf2 50%, #fff7d6 78%, #b8870b 100%);
+      border: 2px solid #f5b921;
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+    .reel-strip {
+      display: flex;
+      flex-direction: column;
+      transform: translateY(0px);
+      transition: transform 1.6s cubic-bezier(0.18, 0.88, 0.22, 1);
+    }
+    .reel-item {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 900;
+      color: #093b1d;
+      flex-shrink: 0;
+    }
+    .game-tags {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 11px;
+      color: #ffd447;
+    }
+    .game-tags span {
+      background: rgba(255, 212, 71, 0.12);
+      border: 1px solid rgba(255, 212, 71, 0.35);
+      padding: 3px 8px;
+      border-radius: 12px;
+    }
+    button.main-btn, a.cta {
+      display: inline-block;
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    #rollBtn {
+      background: linear-gradient(180deg, #ffd447, #e09f00);
+      color: #07190e;
+      box-shadow: 0 4px 12px rgba(255, 212, 71, 0.4);
+    }
+    #claimBox {
+      display: none;
+      margin-top: 8px;
+    }
+    .win-text {
+      font-size: 16px;
+      font-weight: bold;
+      color: #7dff9b;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+    a.cta {
+      background: linear-gradient(180deg, #28c76f, #1e9e56);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(40, 199, 111, 0.5);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">Zambia Sports &amp; Casino</div>
+    <h1>Roll &amp; Win 100% Bonus!</h1>
+    <p class="sub">Exclusive offer for new players in Zambia. Roll now to unlock!</p>
+
+    <div class="machine">
+      <div class="reels">
+        <div class="reel-window">
+          <div class="reel-strip" id="strip1"></div>
+        </div>
+        <div class="reel-window">
+          <div class="reel-strip" id="strip2"></div>
+        </div>
+        <div class="reel-window">
+          <div class="reel-strip" id="strip3"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-tags">
+      <span>⚽ Sports</span>
+      <span>🎰 Slots</span>
+      <span>🃏 Live Casino</span>
+    </div>
+
+    <button id="rollBtn" class="main-btn" onclick="startRoll()">ROLL NOW</button>
+
+    <div id="claimBox">
+      <div class="win-text">Congratulations! You Won a<br>100% Welcome Bonus</div>
+      <a id="claimLink" class="cta" href="#">CLAIM 100% BONUS</a>
+    </div>
+  </div>
+
+  <script>
+    const baseOfferUrl = "https://betreward.com/affiliates?btag=29_l12&clickid={conversion}";
+
+    const params = new URLSearchParams(window.location.search);
+    const clickid = params.get("clickid") || "";
+    const subid = params.get("subid") || "";
+    const originalSubid = params.get("original_subid") || "";
+    const conversion = params.get("conversion") || "";
+
+    function buildTargetUrl() {
+      const clickVal = clickid || conversion || originalSubid || subid;
+      let urlStr = baseOfferUrl;
+
+      if (clickVal) {
+        urlStr = urlStr.replace("{conversion}", encodeURIComponent(clickVal));
+      } else {
+        urlStr = urlStr.replace("&clickid={conversion}", "");
+      }
+
+      const targetUrl = new URL(urlStr);
+      if (subid && !targetUrl.searchParams.has("subid")) {
+        targetUrl.searchParams.set("subid", subid);
+      }
+      if (originalSubid && !targetUrl.searchParams.has("original_subid")) {
+        targetUrl.searchParams.set("original_subid", originalSubid);
+      }
+      return targetUrl.toString();
+    }
+
+    document.getElementById("claimLink").href = buildTargetUrl();
+
+    const reelHeight = 82;
+    const symbols = ["50%", "777", "FREE", "VIP", "100%"];
+
+    function populateStrip(stripEl, finalSymbol) {
+      const list = [];
+      for (let i = 0; i < 8; i++) {
+        list.push(symbols[i % symbols.length]);
+      }
+      list.push(finalSymbol);
+      stripEl.innerHTML = list.map((item) => `<div class="reel-item">${item}</div>`).join("");
+      return (list.length - 1) * reelHeight;
+    }
+
+    const s1 = document.getElementById("strip1");
+    const s2 = document.getElementById("strip2");
+    const s3 = document.getElementById("strip3");
+
+    const target1 = populateStrip(s1, "100%");
+    const target2 = populateStrip(s2, "100%");
+    const target3 = populateStrip(s3, "100%");
+
+    let rolling = false;
+    function startRoll() {
+      if (rolling) return;
+      rolling = true;
+
+      const btn = document.getElementById("rollBtn");
+      btn.disabled = true;
+      btn.innerText = "ROLLING...";
+
+      s1.style.transition = "transform 1.2s cubic-bezier(0.18, 0.88, 0.22, 1)";
+      s2.style.transition = "transform 1.6s cubic-bezier(0.18, 0.88, 0.22, 1)";
+      s3.style.transition = "transform 2.0s cubic-bezier(0.18, 0.88, 0.22, 1)";
+
+      requestAnimationFrame(() => {
+        s1.style.transform = `translateY(-${target1}px)`;
+        s2.style.transform = `translateY(-${target2}px)`;
+        s3.style.transform = `translateY(-${target3}px)`;
+      });
+
+      setTimeout(() => {
+        btn.style.display = "none";
+        document.getElementById("claimBox").style.display = "block";
+      }, 2150);
+    }
+  </script>
+</body>
+</html>
